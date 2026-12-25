@@ -1,6 +1,6 @@
 # Waveform sampling and reconstruction in eSim
 
-**23EVC31 · Mixed Signal IC Laboratory · Experiment 8**
+**23EVC31 · Mixed Signal IC Laboratory · Experiment 8** · [All 7 eSim projects and results](https://github.com/aadhivlsi-cell/Exp3_ADC/blob/main/eSim-Mixed-Signal-IC-Lab.md)
 
 A 10 kHz clock samples a 1 kHz sine wave. An LM741 Sallen–Key low-pass filter reconstructs the signal from the pulse-amplitude modulated samples.
 
