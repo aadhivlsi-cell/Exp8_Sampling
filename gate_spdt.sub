@@ -1,0 +1,8 @@
+* Two complementary voltage-controlled switches form a sampling gate.
+* Pins are signal, output, clock, ground. CLK high selects the signal.
+.subckt gate_spdt sig out clk ref
+Ssignal sig out clk ref ONHIGH
+Szero   out ref ref clk ONLOW
+.model ONHIGH SW(Ron=2 Roff=1e10 Vt=2.5 Vh=0.05)
+.model ONLOW  SW(Ron=2 Roff=1e10 Vt=-2.5 Vh=0.05)
+.ends gate_spdt

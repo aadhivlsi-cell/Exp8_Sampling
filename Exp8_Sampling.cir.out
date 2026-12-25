@@ -1,0 +1,28 @@
+* exp8_sampling (esim netlist via kicad-cli kicadxml)
+.include lm_741.sub
+.include gate_spdt.sub
+c1 va vout 10n
+c2 vp 0 10n
+r1 pam va 4.5k
+r2 va vp 9k
+r3 0 vn 10k
+r4 vn vout 10k
+xs1 vin pam clk 0 gate_spdt
+xu1 unconnected__u1_null1_pad1 vn vp vee unconnected__u1_null2_pad5 vout vcc unconnected__u1_nc_pad8 lm_741
+v1 vin 0 sine(0 1 1000 0 0)
+v2 clk 0 pulse(0 5 0 100n 100n 49.9u 100u)
+v3 vcc 0 12v
+v4 vee 0 -12v
+.save v(vin) v(clk) v(pam) v(vout) i(v1)
+.option method=gear maxord=2 reltol=1e-4 trtol=3
+.tran 10e-06 5e-03 0e-00 10e-06
+.control
+set width=1000
+set numdgt=9
+run
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+set filetype=ascii
+write plot_data.raw
+.endc
+.end

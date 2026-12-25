@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "SamplingLib")(type "KiCad")(uri "${KIPRJMOD}/SamplingLib.kicad_sym")(options "")(descr "Experiment 8 symbols"))
+)
